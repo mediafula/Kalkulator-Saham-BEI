@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Kalkulator IPO BEI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="ipo.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body>
+  <div class="calculator-page">
+    <header class="site-header calculator-header">
+      <a class="brand" href="index.html" aria-label="Beranda Kalkulator Saham BEI">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Kalkulator<span class="brand-light">BEI</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="kalkulator.html">Dividen</a>
+        <a class="nav-current" href="ipo.html" aria-current="page">Kalkulator IPO</a>
+        <a href="ara-arb.html">ARA / ARB</a>
+        <a href="stock-split.html">Stock Split</a>
+        <a href="tender-offer.html">Tender Offer</a>
+        <a href="rights-issue.html">Right Issue</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <header class="intro">
+        <span class="eyebrow">PENAWARAN UMUM PERDANA</span>
+        <h1>Kalkulator IPO</h1>
+        <p>Hitung estimasi nilai pemesanan saham IPO di Bursa Efek Indonesia.</p>
+      </header>
+
+      <section class="calculator" aria-labelledby="ipo-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="ipo-title">Detail pemesanan</h2>
+            <p>Pilih papan pencatatan dan masukkan harga penawaran.</p>
+          </div>
+          <span class="lot-badge">1 lot = 100 lembar</span>
+        </div>
+
+        <form id="ipo-form">
+          <div class="field">
+            <label for="board">Papan pencatatan</label>
+            <div class="input-wrap">
+              <select id="board" name="board">
+                <option value="Utama">Papan Utama</option>
+                <option value="Pengembangan">Papan Pengembangan</option>
+                <option value="Akselerasi">Papan Akselerasi</option>
+                <option value="Ekonomi Baru">Papan Ekonomi Baru</option>
+                <option value="Pemantauan Khusus">Papan Pemantauan Khusus</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ipo-price">Harga penawaran per lembar</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input id="ipo-price" name="ipoPrice" type="number" min="1" step="any" placeholder="Ketik harga IPO" inputmode="decimal" required>
+              <span class="input-unit">/ lembar</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ipo-lots">Jumlah lot</label>
+            <div class="input-wrap">
+              <input id="ipo-lots" name="ipoLots" type="number" min="1" step="1" value="1" inputmode="numeric" required>
+              <span class="input-unit">lot</span>
+            </div>
+            <p class="field-help">Setiap lot terdiri dari 100 lembar saham.</p>
+          </div>
+
+          <div class="field">
+            <div class="warrant-toggle">
+              <input id="bonus-warrant" name="bonusWarrant" type="checkbox">
+              <label for="bonus-warrant">Hitung bonus waran</label>
+            </div>
+            <p class="field-help">Centang jika penawaran IPO menyertakan bonus waran.</p>
+          </div>
+
+          <div class="field" id="warrant-ratio-field" hidden>
+            <label for="warrant-ratio">Rasio saham : waran</label>
+            <div class="input-wrap">
+              <input id="warrant-ratio" name="warrantRatio" type="text" placeholder="Contoh: 7:1" inputmode="numeric" autocomplete="off" aria-describedby="warrant-ratio-help">
+            </div>
+            <p class="field-help" id="warrant-ratio-help">
+              Contoh 7:1 berarti 1 waran setiap 7 saham; 1:7 berarti 7 waran setiap 1 saham.
+              Sisa pecahan waran dibulatkan ke bawah.
+            </p>
+          </div>
+        </form>
+
+        <section class="results" aria-labelledby="ipo-results-title" aria-live="polite">
+          <h2 id="ipo-results-title">Estimasi pemesanan</h2>
+          <div class="result-row">
+            <span>Papan pencatatan</span>
+            <strong id="ipo-board-result">Papan Utama</strong>
+          </div>
+          <div class="result-row">
+            <span>Total lembar saham</span>
+            <strong id="ipo-shares-result">100 lembar</strong>
+          </div>
+          <div class="result-row">
+            <span>Estimasi bonus waran</span>
+            <strong id="ipo-warrants-result">Tidak dihitung</strong>
+          </div>
+          <div class="result-row result-total">
+            <span>Estimasi nilai pemesanan</span>
+            <strong id="ipo-total-result">Masukkan harga</strong>
+          </div>
+        </section>
+
+        <p class="disclaimer">
+          Estimasi dihitung dari harga penawaran × jumlah lembar saham. Belum termasuk biaya
+          transaksi atau penyesuaian alokasi saham IPO.
+        </p>
+      </section>
+      <footer>Gunakan harga penawaran IPO yang tercantum pada prospektus.</footer>
+    </main>
+  </div>
+</body>
+</html>

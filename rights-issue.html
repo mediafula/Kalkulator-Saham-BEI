@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Kalkulator Right Issue BEI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="rights-issue.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body>
+  <div class="calculator-page">
+    <header class="site-header calculator-header">
+      <a class="brand" href="index.html" aria-label="Beranda Kalkulator Saham BEI">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Kalkulator<span class="brand-light">BEI</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="kalkulator.html">Dividen</a>
+        <a href="ipo.html">Kalkulator IPO</a>
+        <a href="ara-arb.html">ARA / ARB</a>
+        <a href="stock-split.html">Stock Split</a>
+        <a href="tender-offer.html">Tender Offer</a>
+        <a class="nav-current" href="rights-issue.html" aria-current="page">Right Issue</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <header class="intro">
+        <span class="eyebrow">HAK MEMESAN EFEK TERLEBIH DAHULU</span>
+        <h1>Kalkulator Right Issue</h1>
+        <p>Perkirakan hak saham baru, dana pelaksanaan, dan harga teoritis setelah rights issue.</p>
+      </header>
+
+      <section class="calculator" aria-labelledby="rights-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="rights-title">Detail right issue</h2>
+            <p>Masukkan kepemilikan, rasio HMETD, dan harga pelaksanaan.</p>
+          </div>
+          <span class="lot-badge">1 lot = 100 lembar</span>
+        </div>
+
+        <form id="rights-form">
+          <div class="field">
+            <label for="rights-lots">Jumlah lot saham lama</label>
+            <div class="input-wrap">
+              <input id="rights-lots" name="lots" type="text" value="1" inputmode="numeric" autocomplete="off" required>
+              <span class="input-unit">lot</span>
+            </div>
+            <p class="field-help">Titik dapat dipakai sebagai pemisah ribuan, misalnya 1.000 lot.</p>
+          </div>
+
+          <div class="field">
+            <label for="rights-ratio">Rasio HMETD (saham lama : saham baru)</label>
+            <div class="input-wrap">
+              <input id="rights-ratio" name="rightsRatio" type="text" value="1:1" placeholder="Contoh: 5:2" inputmode="numeric" autocomplete="off" required>
+            </div>
+            <p class="field-help">Contoh 5:2 berarti setiap 5 saham lama mendapat hak membeli 2 saham baru.</p>
+          </div>
+
+          <div class="field">
+            <label for="market-price">Harga pasar sebelum ex-rights</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input id="market-price" name="marketPrice" type="text" value="1.000" inputmode="numeric" autocomplete="off" required>
+              <span class="input-unit">/ lembar</span>
+            </div>
+            <p class="field-help">Titik hanya pemisah ribuan: 16.800 dibaca Rp16.800.</p>
+          </div>
+
+          <div class="field">
+            <label for="exercise-price">Harga pelaksanaan per saham baru</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input id="exercise-price" name="exercisePrice" type="text" value="750" inputmode="numeric" autocomplete="off" required>
+              <span class="input-unit">/ lembar</span>
+            </div>
+          </div>
+        </form>
+
+        <section class="results" aria-labelledby="rights-results-title" aria-live="polite">
+          <h2 id="rights-results-title">Estimasi jika seluruh hak ditebus</h2>
+          <div class="result-row">
+            <span>Jumlah saham lama</span>
+            <strong id="rights-old-shares">100 lembar</strong>
+          </div>
+          <div class="result-row">
+            <span>Estimasi hak saham baru</span>
+            <strong id="rights-new-shares">100 lembar</strong>
+          </div>
+          <div class="result-row">
+            <span>Estimasi dana pelaksanaan</span>
+            <strong id="rights-funds">Rp 75.000</strong>
+          </div>
+          <div class="result-row">
+            <span>Jumlah saham setelah tebus</span>
+            <strong id="rights-total-shares">200 lembar</strong>
+          </div>
+          <div class="result-row">
+            <span>Harga teoritis ex-rights (TERP)</span>
+            <strong id="rights-terp">Rp 875</strong>
+          </div>
+          <div class="result-row result-total">
+            <span>Estimasi nilai portofolio setelah tebus</span>
+            <strong id="rights-portfolio-value">Rp 175.000</strong>
+          </div>
+          <p class="ara-message" id="rights-message" role="status"></p>
+        </section>
+
+        <section class="results" aria-labelledby="rights-not-exercised-title" aria-live="polite">
+          <h2 id="rights-not-exercised-title">Estimasi jika hak tidak ditebus</h2>
+          <div class="result-row">
+            <span>Jumlah saham lama yang dimiliki</span>
+            <strong id="rights-unexercised-shares">100 lembar</strong>
+          </div>
+          <div class="result-row">
+            <span>Estimasi nilai saham lama setelah ex-rights</span>
+            <strong id="rights-unexercised-value">Rp 87.500</strong>
+          </div>
+          <div class="result-row result-total">
+            <span>Perubahan nilai dibanding sebelum ex-rights</span>
+            <strong id="rights-unexercised-change">-Rp 12.500 (-12,5%)</strong>
+          </div>
+          <p class="field-help">Asumsi hak tidak ditebus maupun dijual sehingga kedaluwarsa. Estimasi memakai TERP teoritis dan tidak memperhitungkan pergerakan pasar.</p>
+        </section>
+
+        <p class="disclaimer">
+          Estimasi penebusan mengasumsikan seluruh hak ditebus. Hak saham pecahan dibulatkan ke bawah;
+          perlakuan aktual, biaya, pajak, dan jadwal mengikuti prospektus serta ketentuan emiten.
+          TERP adalah harga teoritis, bukan jaminan harga pasar setelah ex-rights.
+        </p>
+      </section>
+      <footer>Gunakan rasio dan harga yang tercantum dalam prospektus right issue.</footer>
+    </main>
+  </div>
+</body>
+</html>

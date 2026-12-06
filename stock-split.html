@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Kalkulator Stock Split BEI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="stock-split.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body>
+  <div class="calculator-page">
+    <header class="site-header calculator-header">
+      <a class="brand" href="index.html" aria-label="Beranda Kalkulator Saham BEI">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Kalkulator<span class="brand-light">BEI</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="kalkulator.html">Dividen</a>
+        <a href="ipo.html">Kalkulator IPO</a>
+        <a href="ara-arb.html">ARA / ARB</a>
+        <a class="nav-current" href="stock-split.html" aria-current="page">Stock Split</a>
+        <a href="tender-offer.html">Tender Offer</a>
+        <a href="rights-issue.html">Right Issue</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <header class="intro">
+        <span class="eyebrow">AKSI KORPORASI SAHAM</span>
+        <h1>Kalkulator Stock Split</h1>
+        <p>Perkirakan jumlah lembar dan harga teoritis setelah pemecahan saham.</p>
+      </header>
+
+      <section class="calculator" aria-labelledby="split-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="split-title">Detail stock split</h2>
+            <p>Masukkan rasio split, jumlah lot, dan harga sebelum split.</p>
+          </div>
+          <span class="lot-badge">1 lot = 100 lembar</span>
+        </div>
+
+        <form id="split-form">
+          <div class="field">
+            <label for="split-type">Jenis aksi</label>
+            <div class="input-wrap">
+              <select id="split-type" name="splitType">
+                <option value="split">Stock Split (pemecahan saham)</option>
+                <option value="reverse">Reverse Split (penggabungan saham)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="split-ratio" id="split-ratio-label">Rasio split (lama : baru)</label>
+            <div class="input-wrap">
+              <input id="split-ratio" name="splitRatio" type="text" value="1:5" placeholder="Contoh: 1:5" inputmode="numeric" autocomplete="off" required>
+            </div>
+            <p class="field-help" id="split-ratio-help">Contoh 1:5 berarti setiap 1 saham lama menjadi 5 saham baru.</p>
+          </div>
+
+          <div class="field">
+            <label for="split-lots">Jumlah lot sebelum split</label>
+            <div class="input-wrap">
+              <input id="split-lots" name="splitLots" type="text" value="1" inputmode="numeric" autocomplete="off" required>
+              <span class="input-unit">lot</span>
+            </div>
+            <p class="field-help">Titik boleh dipakai sebagai pemisah ribuan, misalnya 1.000 lot.</p>
+          </div>
+
+          <div class="field">
+            <label for="split-price">Harga per lembar sebelum split</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input id="split-price" name="splitPrice" type="text" value="1.000" inputmode="numeric" autocomplete="off" required>
+              <span class="input-unit">/ lembar</span>
+            </div>
+            <p class="field-help">Titik hanya pemisah ribuan: 16.800 dibaca Rp16.800.</p>
+          </div>
+        </form>
+
+        <section class="results" aria-labelledby="split-results-title" aria-live="polite">
+          <h2 id="split-results-title">Estimasi setelah split</h2>
+          <div class="result-row">
+            <span>Jumlah saham sebelum split</span>
+            <strong id="split-old-shares">100 lembar</strong>
+          </div>
+          <div class="result-row">
+            <span>Estimasi saham setelah split</span>
+            <strong id="split-new-shares">500 lembar</strong>
+          </div>
+          <div class="result-row">
+            <span>Harga teoritis per lembar</span>
+            <strong id="split-new-price">Rp 200</strong>
+          </div>
+          <div class="result-row">
+            <span>Nilai sebelum split</span>
+            <strong id="split-old-value">Rp 100.000</strong>
+          </div>
+          <div class="result-row result-total">
+            <span>Nilai teoritis setelah split</span>
+            <strong id="split-new-value">Rp 100.000</strong>
+          </div>
+          <p class="ara-message" id="split-message" role="status"></p>
+        </section>
+
+        <p class="disclaimer">
+          Perhitungan ini bersifat teoritis. Stock split mengubah jumlah lembar dan harga per lembar,
+          bukan nilai investasi secara langsung. Harga pasar setelah aksi korporasi dapat berubah,
+          dan penanganan saham pecahan mengikuti ketentuan emiten.
+        </p>
+      </section>
+      <footer>Pastikan rasio dan jadwal stock split sesuai keterbukaan informasi emiten.</footer>
+    </main>
+  </div>
+</body>
+</html>

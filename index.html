@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Beranda | Kalkulator Saham BEI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="navigation.js" defer></script>
+  <script src="home-carousel.js" defer></script>
+</head>
+<body>
+  <div class="home-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Beranda Kalkulator Saham BEI">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Kalkulator<span class="brand-light">BEI</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Navigasi utama">
+        <a class="nav-current" href="index.html" aria-current="page">Beranda</a>
+        <a href="kalkulator.html">Dividen</a>
+        <a href="ipo.html">Kalkulator IPO</a>
+        <a href="ara-arb.html">ARA / ARB</a>
+        <a href="stock-split.html">Stock Split</a>
+        <a href="tender-offer.html">Tender Offer</a>
+        <a href="rights-issue.html">Right Issue</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div class="welcome-copy">
+          <span class="eyebrow">TEMAN INVESTASI SAHAM ANDA</span>
+          <h1>Selamat datang di<br><span>Kalkulator Saham BEI</span></h1>
+          <p class="welcome-description">
+            Rencanakan investasi saham dengan lebih percaya diri. Hitung estimasi dividen
+            atau nilai pemesanan IPO dengan praktis.
+          </p>
+          <a class="primary-button" href="ipo.html">
+            Coba kalkulator IPO
+            <span aria-hidden="true">→</span>
+          </a>
+          <p class="welcome-note">Mudah digunakan · Hasil langsung diperbarui</p>
+        </div>
+
+        <div class="welcome-visual" aria-label="Ilustrasi ringkasan investasi">
+          <div class="visual-orbit orbit-outer"></div>
+          <div class="visual-orbit orbit-inner"></div>
+          <div class="chart-card">
+            <span class="chart-label">RINGKASAN DIVIDEN</span>
+            <strong class="chart-amount">Rp 125.000</strong>
+            <span class="chart-caption">Contoh estimasi dividen</span>
+            <div class="chart-bars" aria-hidden="true">
+              <span style="--bar-height: 34%"></span>
+              <span style="--bar-height: 48%"></span>
+              <span style="--bar-height: 42%"></span>
+              <span style="--bar-height: 64%"></span>
+              <span style="--bar-height: 55%"></span>
+              <span style="--bar-height: 78%"></span>
+              <span style="--bar-height: 100%"></span>
+            </div>
+            <div class="chart-footer"><span>Estimasi sederhana</span><span class="chart-trend">↗</span></div>
+          </div>
+          <div class="lot-card">
+            <span class="lot-card-icon" aria-hidden="true">▦</span>
+            <span><strong>1 lot</strong><small>100 lembar saham</small></span>
+          </div>
+          <span class="visual-dot dot-one"></span>
+          <span class="visual-dot dot-two"></span>
+        </div>
+      </section>
+
+      <section class="feature-showcase" aria-labelledby="feature-showcase-title">
+        <div class="feature-showcase-heading">
+          <h2 id="feature-showcase-title">Jelajahi fitur kalkulator</h2>
+          <p>Temukan alat bantu yang sesuai dengan kebutuhan investasi Anda.</p>
+        </div>
+        <div class="feature-carousel" id="feature-carousel" role="region" aria-roledescription="carousel" aria-label="Fitur kalkulator saham">
+          <div class="feature-carousel-slide" id="feature-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 dari 6" aria-live="off">
+            <span class="feature-carousel-label" id="feature-carousel-label">FITUR 1 DARI 6</span>
+            <h2 class="feature-carousel-title" id="feature-carousel-title">Kalkulator Dividen</h2>
+            <p class="feature-carousel-description" id="feature-carousel-description">Hitung estimasi dividen bruto, pajak, dan hasil bersih berdasarkan jumlah lot.</p>
+            <a class="feature-carousel-link" id="feature-carousel-link" href="kalkulator.html">Coba fitur <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="feature-carousel-controls">
+            <button class="carousel-control" id="feature-carousel-previous" type="button" aria-label="Fitur sebelumnya">‹</button>
+            <div class="feature-carousel-indicators" role="group" aria-label="Pilih fitur">
+              <button class="carousel-indicator is-current" type="button" aria-label="Tampilkan fitur Kalkulator Dividen" aria-current="true"></button>
+              <button class="carousel-indicator" type="button" aria-label="Tampilkan fitur Kalkulator IPO"></button>
+              <button class="carousel-indicator" type="button" aria-label="Tampilkan fitur ARA / ARB"></button>
+              <button class="carousel-indicator" type="button" aria-label="Tampilkan fitur Stock Split"></button>
+              <button class="carousel-indicator" type="button" aria-label="Tampilkan fitur Tender Offer"></button>
+              <button class="carousel-indicator" type="button" aria-label="Tampilkan fitur Right Issue"></button>
+            </div>
+            <button class="carousel-control" id="feature-carousel-next" type="button" aria-label="Fitur berikutnya">›</button>
+            <button class="carousel-control carousel-autoplay" id="feature-carousel-autoplay" type="button" aria-label="Jeda pemutaran otomatis" aria-pressed="false">Ⅱ</button>
+          </div>
+          <span class="visually-hidden" id="feature-carousel-status" aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </section>
+
+      <section class="home-features" aria-label="Keunggulan kalkulator">
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">01</span>
+          <div>
+            <h2>Hitung per lot</h2>
+            <p>Jumlah lot otomatis dikonversi, dengan patokan 1 lot sama dengan 100 lembar.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">02</span>
+          <div>
+            <h2>Lihat estimasi bersih</h2>
+            <p>Masukkan dividen per lembar dan pajak opsional untuk melihat estimasi hasilnya.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">03</span>
+          <div>
+            <h2>Praktis dan transparan</h2>
+            <p>Perhitungan diperbarui langsung berdasarkan angka yang Anda masukkan.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">04</span>
+          <div>
+            <h2>Kalkulator IPO</h2>
+            <p>Pilih papan pencatatan, masukkan harga penawaran, dan hitung estimasi dana.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">05</span>
+          <div>
+            <h2>Estimasi ARA / ARB</h2>
+            <p>Simulasikan batas harga atas atau bawah berdasarkan papan dan jumlah sesi.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">06</span>
+          <div>
+            <h2>Kalkulator Stock Split</h2>
+            <p>Estimasi perubahan jumlah lembar dan harga teoritis setelah pemecahan saham.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">07</span>
+          <div>
+            <h2>Kalkulator Tender Offer</h2>
+            <p>Hitung estimasi hasil penjualan saham dan laba atau rugi dari harga tender.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">08</span>
+          <div>
+            <h2>Kalkulator Right Issue</h2>
+            <p>Hitung hak saham baru, dana pelaksanaan, dan estimasi harga teoritis setelah rights issue.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="home-footer">Kalkulator Saham BEI <span>·</span> Alat bantu estimasi investasi</footer>
+  </div>
+</body>
+</html>

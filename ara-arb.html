@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Kalkulator ARA / ARB BEI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="ara.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body>
+  <div class="calculator-page">
+    <header class="site-header calculator-header">
+      <a class="brand" href="index.html" aria-label="Beranda Kalkulator Saham BEI">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Kalkulator<span class="brand-light">BEI</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="kalkulator.html">Dividen</a>
+        <a href="ipo.html">Kalkulator IPO</a>
+        <a class="nav-current" href="ara-arb.html" aria-current="page">ARA / ARB</a>
+        <a href="stock-split.html">Stock Split</a>
+        <a href="tender-offer.html">Tender Offer</a>
+        <a href="rights-issue.html">Right Issue</a>
+      </nav>
+    </header>
+
+    <main class="page ara-page">
+      <header class="intro">
+        <span class="eyebrow">SIMULASI BATAS HARGA SAHAM</span>
+        <h1>Kalkulator ARA / ARB</h1>
+        <p>Perkirakan harga setelah beberapa kali menyentuh batas atas atau bawah.</p>
+      </header>
+
+      <section class="calculator" aria-labelledby="ara-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="ara-title">Atur simulasi</h2>
+            <p>Harga hasil setiap sesi menjadi acuan sesi berikutnya.</p>
+          </div>
+        </div>
+
+        <form id="ara-form">
+          <div class="field">
+            <label for="ara-board">Papan pencatatan</label>
+            <div class="input-wrap">
+              <select id="ara-board" name="board">
+                <option value="utama">Papan Utama</option>
+                <option value="pengembangan">Papan Pengembangan</option>
+                <option value="ekonomi-baru">Papan Ekonomi Baru</option>
+                <option value="acceleration">Akselerasi</option>
+                <option value="watchlist">Pemantauan Khusus</option>
+              </select>
+            </div>
+            <p class="field-help">Aturan batas harga dikelompokkan sesuai ketentuan masing-masing papan.</p>
+          </div>
+
+          <div class="field">
+            <label for="start-price">Harga acuan awal</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input id="start-price" name="startPrice" type="number" min="1" max="1000000000" step="1" value="1000" inputmode="numeric" required>
+              <span class="input-unit">/ lembar</span>
+            </div>
+            <p class="field-help">Gunakan harga penutupan terakhir atau harga acuan yang sesuai.</p>
+          </div>
+
+          <div class="field">
+            <label for="direction">Jenis batas harga</label>
+            <div class="input-wrap">
+              <select id="direction" name="direction">
+                <option value="ara">ARA — batas atas</option>
+                <option value="arb">ARB — batas bawah</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="limit-count">Jumlah kali menyentuh batas</label>
+            <div class="input-wrap">
+              <input id="limit-count" name="limitCount" type="number" min="1" max="100" step="1" value="5" inputmode="numeric" required>
+              <span class="input-unit">kali</span>
+            </div>
+          </div>
+        </form>
+
+        <section class="results" aria-labelledby="ara-results-title" aria-live="polite">
+          <h2 id="ara-results-title">Estimasi hasil</h2>
+          <div class="result-row">
+            <span>Harga awal</span>
+            <strong id="ara-start-result">Rp 1.000</strong>
+          </div>
+          <div class="result-row">
+            <span>Papan pencatatan</span>
+            <strong id="ara-board-result">Papan Utama</strong>
+          </div>
+          <div class="result-row">
+            <span>Jenis batas</span>
+            <strong id="ara-direction-result">ARA</strong>
+          </div>
+          <div class="result-row result-total">
+            <span>Harga setelah <span id="ara-count-result">5</span> kali</span>
+            <strong id="ara-final-result">—</strong>
+          </div>
+          <p class="ara-message" id="ara-message" role="status"></p>
+        </section>
+
+        <section class="price-steps" aria-labelledby="steps-title">
+          <h2 id="steps-title">Perkiraan per sesi</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Sesi</th>
+                  <th scope="col">Batas</th>
+                  <th scope="col">Estimasi harga</th>
+                </tr>
+              </thead>
+              <tbody id="price-steps"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <p class="disclaimer">
+          Ini simulasi, bukan prediksi atau jaminan harga. Batas dapat berubah mengikuti aturan BEI,
+          fraksi harga, harga acuan, dan kondisi perdagangan. Estimasi memakai ketentuan yang
+          ditemukan berlaku hingga 31 Desember 2026; saham IPO hari pertama dan aksi korporasi
+          tertentu bisa memiliki acuan berbeda.
+          <a href="https://www.bareksa.com/berita/saham/2026-10-20/bei-ubah-lagi-aturan-arb-mulai-20-oktober-saham-rp11rp14-dibatasi-turun-rp1" target="_blank" rel="noopener noreferrer">Lihat ringkasan aturan BEI</a>.
+        </p>
+      </section>
+      <footer>Gunakan harga acuan yang sesuai dengan saham dan sesi perdagangan.</footer>
+    </main>
+  </div>
+</body>
+</html>

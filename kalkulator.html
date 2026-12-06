@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Kalkulator Dividen BEI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body>
+  <div class="calculator-page">
+    <header class="site-header calculator-header">
+      <a class="brand" href="index.html" aria-label="Beranda Kalkulator Saham BEI">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Kalkulator<span class="brand-light">BEI</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a class="nav-current" href="kalkulator.html" aria-current="page">Dividen</a>
+        <a href="ipo.html">Kalkulator IPO</a>
+        <a href="ara-arb.html">ARA / ARB</a>
+        <a href="stock-split.html">Stock Split</a>
+        <a href="tender-offer.html">Tender Offer</a>
+        <a href="rights-issue.html">Right Issue</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <header class="intro">
+        <span class="eyebrow">ALAT INVESTASI</span>
+        <h1>Kalkulator Dividen</h1>
+        <p>Hitung estimasi dividen saham BEI dengan mudah.</p>
+      </header>
+
+      <section class="calculator" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="calculator-title">Detail investasi</h2>
+            <p>Masukkan jumlah lot dan dividen per lembar.</p>
+          </div>
+          <span class="lot-badge">1 lot = 100 lembar</span>
+        </div>
+
+        <form id="dividend-form">
+          <div class="field">
+            <label for="lots">Jumlah lot</label>
+            <div class="input-wrap">
+              <input id="lots" name="lots" type="number" min="0" step="1" value="1" inputmode="numeric" required>
+              <span class="input-unit">lot</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dividend-per-share">Dividen per lembar</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input id="dividend-per-share" name="dividendPerShare" type="number" min="0" step="any" value="100" inputmode="decimal" required>
+              <span class="input-unit">/ lembar</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tax-rate">Pajak dividen <span class="label-note">(opsional)</span></label>
+            <div class="input-wrap">
+              <input id="tax-rate" name="taxRate" type="number" min="0" max="100" step="any" value="0" inputmode="decimal">
+              <span class="input-unit">%</span>
+            </div>
+            <p class="field-help">Isi sesuai kondisi pajak Anda. Nilai awal 0%.</p>
+          </div>
+        </form>
+
+        <section class="results" aria-labelledby="results-title" aria-live="polite">
+          <h2 id="results-title">Estimasi hasil</h2>
+          <div class="result-row">
+            <span>Total lembar saham</span>
+            <strong id="share-count">100 lembar</strong>
+          </div>
+          <div class="result-row">
+            <span>Dividen kotor</span>
+            <strong id="gross-dividend">Rp 10.000</strong>
+          </div>
+          <div class="result-row">
+            <span>Estimasi pajak</span>
+            <strong id="tax-amount">Rp 0</strong>
+          </div>
+          <div class="result-row result-total">
+            <span>Dividen bersih</span>
+            <strong id="net-dividend">Rp 10.000</strong>
+          </div>
+        </section>
+
+        <p class="disclaimer">
+          Hasil ini merupakan estimasi berdasarkan angka yang Anda masukkan. Perlakuan pajak
+          dividen dapat berbeda sesuai ketentuan dan kondisi wajib pajak.
+        </p>
+      </section>
+      <footer>1 lot dihitung sebagai 100 lembar saham.</footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Kalkulator Tender Offer BEI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="tender-offer.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body>
+  <div class="calculator-page">
+    <header class="site-header calculator-header">
+      <a class="brand" href="index.html" aria-label="Beranda Kalkulator Saham BEI">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Kalkulator<span class="brand-light">BEI</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="kalkulator.html">Dividen</a>
+        <a href="ipo.html">Kalkulator IPO</a>
+        <a href="ara-arb.html">ARA / ARB</a>
+        <a href="stock-split.html">Stock Split</a>
+        <a class="nav-current" href="tender-offer.html" aria-current="page">Tender Offer</a>
+        <a href="rights-issue.html">Right Issue</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <header class="intro">
+        <span class="eyebrow">PENAWARAN TENDER SAHAM</span>
+        <h1>Kalkulator Tender Offer</h1>
+        <p>Perkirakan nilai saham yang ditawarkan dan potensi laba atau rugi.</p>
+      </header>
+
+      <section class="calculator" aria-labelledby="tender-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="tender-title">Detail penawaran</h2>
+            <p>Masukkan jumlah lot dan harga tender per lembar.</p>
+          </div>
+          <span class="lot-badge">1 lot = 100 lembar</span>
+        </div>
+
+        <form id="tender-form">
+          <div class="field">
+            <label for="tender-lots">Jumlah lot yang akan ditenderkan</label>
+            <div class="input-wrap">
+              <input id="tender-lots" name="lots" type="text" value="1" inputmode="numeric" autocomplete="off" required>
+              <span class="input-unit">lot</span>
+            </div>
+            <p class="field-help">Masukkan jumlah lot yang ingin Anda tawarkan.</p>
+          </div>
+
+          <div class="field">
+            <label for="tender-price">Harga tender per lembar</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input id="tender-price" name="tenderPrice" type="text" placeholder="Contoh: 1.500" inputmode="numeric" autocomplete="off" required>
+              <span class="input-unit">/ lembar</span>
+            </div>
+            <p class="field-help">Titik hanya pemisah ribuan, misalnya 16.800 dibaca Rp16.800.</p>
+          </div>
+
+          <div class="field">
+            <label for="purchase-price">Harga beli rata-rata <span class="label-note">(opsional)</span></label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input id="purchase-price" name="purchasePrice" type="text" placeholder="Isi untuk menghitung laba/rugi" inputmode="numeric" autocomplete="off">
+              <span class="input-unit">/ lembar</span>
+            </div>
+            <p class="field-help">Isi harga per lembar saham yang Anda miliki untuk estimasi laba/rugi.</p>
+          </div>
+        </form>
+
+        <section class="results" aria-labelledby="tender-results-title" aria-live="polite">
+          <h2 id="tender-results-title">Estimasi hasil tender</h2>
+          <div class="result-row">
+            <span>Jumlah saham ditawarkan</span>
+            <strong id="tender-shares-result">100 lembar</strong>
+          </div>
+          <div class="result-row">
+            <span>Estimasi nilai penjualan kotor</span>
+            <strong id="tender-proceeds-result">Masukkan harga tender</strong>
+          </div>
+          <div class="result-row">
+            <span>Estimasi laba/rugi</span>
+            <strong id="tender-profit-result">Isi harga beli rata-rata</strong>
+          </div>
+          <div class="result-row result-total">
+            <span>Estimasi imbal hasil</span>
+            <strong id="tender-return-result">—</strong>
+          </div>
+          <p class="ara-message" id="tender-message" role="status"></p>
+        </section>
+
+        <p class="disclaimer">
+          Estimasi mengasumsikan seluruh saham yang dimasukkan diterima dalam tender offer.
+          Belum termasuk pajak, biaya transaksi, ketentuan prorata, atau syarat khusus dalam
+          dokumen penawaran.
+        </p>
+      </section>
+      <footer>Gunakan harga dan ketentuan yang tercantum dalam dokumen tender offer.</footer>
+    </main>
+  </div>
+</body>
+</html>
